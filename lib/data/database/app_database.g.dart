@@ -2627,10 +2627,7 @@ final class $$GenericNamesTableReferences
     _$AppDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.products,
-    aliasName: $_aliasNameGenerator(
-      db.genericNames.id,
-      db.products.genericNameId,
-    ),
+    aliasName: 'generic_names__id__products__generic_name_id',
   );
 
   $$ProductsTableProcessedTableManager get productsRefs {
@@ -2649,10 +2646,7 @@ final class $$GenericNamesTableReferences
     _$AppDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.pantry,
-    aliasName: $_aliasNameGenerator(
-      db.genericNames.id,
-      db.pantry.genericNameId,
-    ),
+    aliasName: 'generic_names__id__pantry__generic_name_id',
   );
 
   $$PantryTableProcessedTableManager get pantryRefs {
@@ -2674,10 +2668,7 @@ final class $$GenericNamesTableReferences
   _ingredientConversionsRefsTable(_$AppDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.ingredientConversions,
-        aliasName: $_aliasNameGenerator(
-          db.genericNames.id,
-          db.ingredientConversions.genericNameId,
-        ),
+        aliasName: 'generic_names__id__ingredient_conversions__generic_name_id',
       );
 
   $$IngredientConversionsTableProcessedTableManager
@@ -3105,10 +3096,9 @@ final class $$ProductsTableReferences
     extends BaseReferences<_$AppDatabase, $ProductsTable, Product> {
   $$ProductsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $GenericNamesTable _genericNameIdTable(_$AppDatabase db) =>
-      db.genericNames.createAlias(
-        $_aliasNameGenerator(db.products.genericNameId, db.genericNames.id),
-      );
+  static $GenericNamesTable _genericNameIdTable(_$AppDatabase db) => db
+      .genericNames
+      .createAlias('products__generic_name_id__generic_names__id');
 
   $$GenericNamesTableProcessedTableManager get genericNameId {
     final $_column = $_itemColumn<int>('generic_name_id')!;
@@ -3438,9 +3428,7 @@ final class $$PantryTableReferences
   $$PantryTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $GenericNamesTable _genericNameIdTable(_$AppDatabase db) =>
-      db.genericNames.createAlias(
-        $_aliasNameGenerator(db.pantry.genericNameId, db.genericNames.id),
-      );
+      db.genericNames.createAlias('pantry__generic_name_id__generic_names__id');
 
   $$GenericNamesTableProcessedTableManager get genericNameId {
     final $_column = $_itemColumn<int>('generic_name_id')!;
@@ -3460,10 +3448,7 @@ final class $$PantryTableReferences
   _recipeIngredientsRefsTable(_$AppDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.recipeIngredients,
-        aliasName: $_aliasNameGenerator(
-          db.pantry.id,
-          db.recipeIngredients.pantryId,
-        ),
+        aliasName: 'pantry__id__recipe_ingredients__pantry_id',
       );
 
   $$RecipeIngredientsTableProcessedTableManager get recipeIngredientsRefs {
@@ -3853,10 +3838,7 @@ final class $$RecipesTableReferences
   _recipeIngredientsRefsTable(_$AppDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.recipeIngredients,
-        aliasName: $_aliasNameGenerator(
-          db.recipes.id,
-          db.recipeIngredients.recipeId,
-        ),
+        aliasName: 'recipes__id__recipe_ingredients__recipe_id',
       );
 
   $$RecipeIngredientsTableProcessedTableManager get recipeIngredientsRefs {
@@ -3876,7 +3858,7 @@ final class $$RecipesTableReferences
   static MultiTypedResultKey<$RecipeHistoryTable, List<RecipeHistoryData>>
   _recipeHistoryRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.recipeHistory,
-    aliasName: $_aliasNameGenerator(db.recipes.id, db.recipeHistory.recipeId),
+    aliasName: 'recipes__id__recipe_history__recipe_id',
   );
 
   $$RecipeHistoryTableProcessedTableManager get recipeHistoryRefs {
@@ -4249,9 +4231,7 @@ final class $$RecipeIngredientsTableReferences
   );
 
   static $RecipesTable _recipeIdTable(_$AppDatabase db) =>
-      db.recipes.createAlias(
-        $_aliasNameGenerator(db.recipeIngredients.recipeId, db.recipes.id),
-      );
+      db.recipes.createAlias('recipe_ingredients__recipe_id__recipes__id');
 
   $$RecipesTableProcessedTableManager get recipeId {
     final $_column = $_itemColumn<int>('recipe_id')!;
@@ -4267,9 +4247,8 @@ final class $$RecipeIngredientsTableReferences
     );
   }
 
-  static $PantryTable _pantryIdTable(_$AppDatabase db) => db.pantry.createAlias(
-    $_aliasNameGenerator(db.recipeIngredients.pantryId, db.pantry.id),
-  );
+  static $PantryTable _pantryIdTable(_$AppDatabase db) =>
+      db.pantry.createAlias('recipe_ingredients__pantry_id__pantry__id');
 
   $$PantryTableProcessedTableManager get pantryId {
     final $_column = $_itemColumn<int>('pantry_id')!;
@@ -4675,9 +4654,7 @@ final class $$RecipeHistoryTableReferences
   );
 
   static $RecipesTable _recipeIdTable(_$AppDatabase db) =>
-      db.recipes.createAlias(
-        $_aliasNameGenerator(db.recipeHistory.recipeId, db.recipes.id),
-      );
+      db.recipes.createAlias('recipe_history__recipe_id__recipes__id');
 
   $$RecipesTableProcessedTableManager? get recipeId {
     final $_column = $_itemColumn<int>('recipe_id');
@@ -5060,10 +5037,7 @@ final class $$IngredientConversionsTableReferences
 
   static $GenericNamesTable _genericNameIdTable(_$AppDatabase db) =>
       db.genericNames.createAlias(
-        $_aliasNameGenerator(
-          db.ingredientConversions.genericNameId,
-          db.genericNames.id,
-        ),
+        'ingredient_conversions__generic_name_id__generic_names__id',
       );
 
   $$GenericNamesTableProcessedTableManager get genericNameId {

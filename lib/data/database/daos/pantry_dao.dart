@@ -11,50 +11,69 @@ class PantryDao extends DatabaseAccessor<AppDatabase> with _$PantryDaoMixin {
   PantryDao(AppDatabase db) : super(db);
 
   Future<PantryCompanion> getPantryItemById(int pantryId) async {
-    final item = await (pantry.select()..where((p) => p.id.equals(pantryId))).getSingle();
+    final item = await (pantry.select()..where((p) => p.id.equals(pantryId)))
+        .getSingle();
     return PantryCompanion.insert(
       id: Value(item.id),
       genericNameId: item.genericNameId,
       quantity: Value(item.quantity),
-      unit: item.unit
+      isStaple: Value(item.isStaple),
+      unit: item.unit,
     );
   }
 
   Future<PantryCompanion> getPantryFromGenericNameId(int genericNameId) async {
-    final item = await (pantry.select()..where((p) => p.genericNameId.equals(genericNameId))).getSingle();
-    return PantryCompanion.insert(id: Value(item.id), genericNameId: item.genericNameId, unit: item.unit, quantity: Value(item.quantity));
+    final item =
+        await (pantry.select()
+              ..where((p) => p.genericNameId.equals(genericNameId)))
+            .getSingle();
+    return PantryCompanion.insert(
+      id: Value(item.id),
+      genericNameId: item.genericNameId,
+      isStaple: Value(item.isStaple),
+      unit: item.unit,
+      quantity: Value(item.quantity),
+    );
   }
 
   Future<void> subtractQuantity(double amount, int pantryId) async {
-    final row = await (select(pantry)
-      ..where((p) => p.id.equals(pantryId))
-    ).getSingle();
+    final row = await (select(
+      pantry,
+    )..where((p) => p.id.equals(pantryId))).getSingle();
 
-    await (update(pantry)
-      ..where((p) => p.id.equals(pantryId))
-    ).write(PantryCompanion(quantity: Value(row.quantity - amount)));
+    await (update(pantry)..where((p) => p.id.equals(pantryId))).write(
+      PantryCompanion(quantity: Value(row.quantity - amount)),
+    );
   }
 
-  Future<void> updatePantry(PantryCompanion pantryItem, double productQuantity, int pantryId) async {
+  Future<void> updatePantry(
+    PantryCompanion pantryItem,
+    double productQuantity,
+    int pantryId,
+  ) async {
     return transaction(() async {
       final newQuantity = pantryItem.quantity.value + productQuantity;
+      final updatedItem = pantryItem.copyWith(quantity: Value(newQuantity));
+      await update(pantry).replace(updatedItem);
+    });
+  }
+
+  Future<void> updatePantryByGenericId(
+    PantryCompanion pantryItem,
+    double productQuantity,
+  ) async {
+    return transaction(() async {
+      final existingItem =
+          await (pantry.select()..where(
+                (p) => p.genericNameId.equals(pantryItem.genericNameId.value),
+              ))
+              .getSingle();
+      final newQuantity = pantryItem.quantity.value + productQuantity;
       final updatedItem = pantryItem.copyWith(
+        id: Value(existingItem.id),
         quantity: Value(newQuantity),
       );
       await update(pantry).replace(updatedItem);
     });
   }
-
-  Future<void> updatePantryByGenericId(PantryCompanion pantryItem, double productQuantity) async {
-    return transaction(() async {
-      final existingItem = await (pantry.select()..where((p) => p.genericNameId.equals(pantryItem.genericNameId.value))).getSingle();
-      final newQuantity = pantryItem.quantity.value + productQuantity;
-      final updatedItem = pantryItem.copyWith(
-        id: Value(existingItem.id),
-        quantity: Value(newQuantity)
-      );
-      await update(pantry).replace(updatedItem);
-    });
-  }
-
 }
